@@ -58,6 +58,14 @@ function isProductPrerendered() {
   }
 }
 
+function revealPdpAlert($alert) {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  $alert.scrollIntoView({
+    behavior: 'smooth',
+    block: 'start',
+  });
+}
+
 // Function to update the Add to Cart button text
 function updateAddToCartButtonText(addToCartInstance, inCart, labels) {
   const buttonText = inCart
@@ -309,8 +317,25 @@ export default async function decorate(block) {
           await addProductsToCart([{ ...values }]);
         }
 
-        // reset any previous alerts if successful
         inlineAlert?.remove();
+        if (valid && !isUpdateMode) {
+          const addedName = product?.name || 'Product';
+          inlineAlert = await UI.render(InLineAlert, {
+            heading: `${addedName} was added to your cart.`,
+            type: 'success',
+            variant: 'primary',
+            icon: h(Icon, { source: 'CheckWithCircle' }),
+            'aria-live': 'polite',
+            role: 'status',
+            onDismiss: () => {
+              inlineAlert?.remove();
+            },
+          })($alert);
+          revealPdpAlert($alert);
+          setTimeout(() => {
+            inlineAlert?.remove();
+          }, 5000);
+        }
       } catch (error) {
         // add alert message
         inlineAlert = await UI.render(InLineAlert, {
@@ -324,11 +349,10 @@ export default async function decorate(block) {
           },
         })($alert);
 
-        // Scroll the alertWrapper into view
-        $alert.scrollIntoView({
-          behavior: 'smooth',
-          block: 'center',
-        });
+        revealPdpAlert($alert);
+        setTimeout(() => {
+          inlineAlert?.remove();
+        }, 5000);
       } finally {
         // Reset button text using the helper function which respects the current mode
         updateAddToCartButtonText(addToCart, isUpdateMode, labels);

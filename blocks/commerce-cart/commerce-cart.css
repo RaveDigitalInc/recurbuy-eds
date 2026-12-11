@@ -86,12 +86,14 @@
   }
 
   .cart__left-column {
-    flex: 1;
-    flex-basis: 70%;
+    flex: 1 1 0;
+    min-width: 0;
   }
 
   .cart__right-column {
-    flex: 1;
-    flex-basis: auto;
+    flex: 0 0 38%;
+    width: 38%;
+    min-width: 0;
+    box-sizing: border-box;
   }
 }
