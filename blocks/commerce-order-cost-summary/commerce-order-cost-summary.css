@@ -1,6 +1,7 @@
-/* .commerce-customer-details {
-} */
-
 .commerce-order-cost-summary {
-    margin-bottom: var(--spacing-small);
+  margin-bottom: var(--spacing-small);
+}
+
+.order-details-summary .commerce-order-cost-summary {
+  margin-bottom: 0;
 }

@@ -3,3 +3,9 @@
 .commerce-order-status {
     margin-bottom: var(--spacing-small);
 }
+
+.commerce-order-status .dropin-button {
+    width: fit-content;
+    min-width: 10rem;
+    border-radius: 999px;
+}
