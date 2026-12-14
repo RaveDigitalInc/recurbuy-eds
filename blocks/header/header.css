@@ -453,28 +453,14 @@ header nav .nav-sections .authCombineNavElement button:focus-visible {
   outline-offset: 2px;
 }
 
-/* Mini Cart  */
+/* Mini Cart — grow with content; do not scroll inside the panel. */
 
 .cart-mini-cart:not(:has(.cart-empty-cart)) {
-  max-height: 760px;
   min-height: 360px;
-}
-
-.cart-mini-cart:has(.cart-empty-cart) {
-  max-height: 760px;
-  overflow-y: auto;
 }
 
 /* If viewport height is below max, set max height to 90% of viewport */
 @media (max-height: 819px) {
-  .cart-mini-cart:not(:has(.cart-empty-cart)) {
-    max-height: calc(100vh - var(--nav-height));
-  }
-
-  .cart-mini-cart:has(.cart-empty-cart) {
-    max-height: calc(100vh - var(--nav-height));
-  }
-
   header .nav-search-panel {
     max-height: calc(100vh - var(--nav-height));
   }

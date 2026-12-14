@@ -498,7 +498,14 @@ export const renderCartSummaryList = async (container) => renderContainer(
       variant: 'secondary',
       slots: {
         Heading: (headingCtx) => {
-          const title = placeholders?.Checkout?.Summary?.heading;
+          // Live content sheet /placeholders/checkout 404s. innerText of
+          // undefined paints the word "undefined" above the line items.
+          const titleTemplate = placeholders?.Checkout?.Summary?.heading || 'Your Cart ({count})';
+          const editLabel = placeholders?.Checkout?.Summary?.Edit || 'Edit';
+          const formatTitle = (count) => titleTemplate.replace(
+            '({count})',
+            count ? `(${count})` : '',
+          );
 
           const cartSummaryListHeading = document.createElement('div');
           cartSummaryListHeading.classList.add('cart-summary-list__heading');
@@ -508,26 +515,20 @@ export const renderCartSummaryList = async (container) => renderContainer(
             'cart-summary-list__heading-text',
           );
 
-          cartSummaryListHeadingText.innerText = title?.replace(
-            '({count})',
-            headingCtx.count ? `(${headingCtx.count})` : '',
-          );
+          cartSummaryListHeadingText.innerText = formatTitle(headingCtx.count);
           const editCartLink = document.createElement('a');
           editCartLink.classList.add('cart-summary-list__edit');
           editCartLink.href = rootLink('/cart');
           editCartLink.rel = 'noreferrer';
-          editCartLink.innerText = placeholders?.Checkout?.Summary?.Edit;
-          editCartLink.setAttribute('aria-label', `${placeholders?.Checkout?.Summary?.Edit} cart`);
+          editCartLink.innerText = editLabel;
+          editCartLink.setAttribute('aria-label', `${editLabel} cart`);
 
           cartSummaryListHeading.appendChild(cartSummaryListHeadingText);
           cartSummaryListHeading.appendChild(editCartLink);
           headingCtx.appendChild(cartSummaryListHeading);
 
           headingCtx.onChange((nextHeadingCtx) => {
-            cartSummaryListHeadingText.innerText = title?.replace(
-              '({count})',
-              nextHeadingCtx.count ? `(${nextHeadingCtx.count})` : '',
-            );
+            cartSummaryListHeadingText.innerText = formatTitle(nextHeadingCtx.count);
           });
         },
         Thumbnail: (ctx) => {

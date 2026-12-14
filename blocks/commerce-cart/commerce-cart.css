@@ -24,6 +24,11 @@
 
 .cart__gift-options{
   margin-top: var(--spacing-medium);
+  margin-bottom: 0;
+}
+
+.cart__gift-options .cart-gift-options-view__top {
+  margin-bottom: 0;
 }
 
 .dropin-cart-item__footer {

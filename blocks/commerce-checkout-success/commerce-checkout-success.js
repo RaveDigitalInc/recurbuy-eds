@@ -71,9 +71,11 @@ function createOrderConfirmationFragment() {
         <div class="order-confirmation__customer-details order-confirmation__block"></div>
       </div>
       <div class="order-confirmation__aside">
-        <div class="order-confirmation__order-cost-summary order-confirmation__block"></div>
+        <div class="order-confirmation__summary">
+          <div class="order-confirmation__order-cost-summary order-confirmation__block"></div>
+          <div class="order-confirmation__order-product-list order-confirmation__block"></div>
+        </div>
         <div class="order-confirmation__gift-options order-confirmation__block"></div>
-        <div class="order-confirmation__order-product-list order-confirmation__block"></div>
         <div class="order-confirmation__footer order-confirmation__block"></div>
       </div>
     </div>
@@ -167,6 +169,7 @@ async function renderOrderCostSummary(container) {
 
 async function renderOrderProductList(container) {
   return OrderProvider.render(OrderProductList, {
+    withHeader: false,
     slots: {
       Footer: (ctx) => {
         const giftOptions = document.createElement('div');
